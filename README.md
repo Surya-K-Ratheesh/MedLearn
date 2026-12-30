@@ -4,7 +4,7 @@
 
 **A radiology study room where every answer starts with a source.**
 
-[![Launch MedLearn](https://img.shields.io/badge/Launch_live_demo-11665C?style=for-the-badge&logo=vercel&logoColor=white)](https://medlearn-radiology-skr.vercel.app/)
+[![Launch MedLearn](https://img.shields.io/badge/Launch_live_demo-11665C?style=for-the-badge&logo=vercel&logoColor=white)](https://medlearn-radiology.vercel.app/demo.html)
 [![Local setup](https://img.shields.io/badge/Run_locally-103D40?style=for-the-badge&logo=nodedotjs&logoColor=9EEAC9)](#run-locally)
 
 [Try a case](#try-a-case) · [How it works](#how-it-works) · [Build your library](#build-your-library) · [Tests](#tests)
@@ -13,7 +13,7 @@
 
 ## Try a case
 
-Open the [live demo](https://medlearn-radiology-skr.vercel.app/) and select **Sample report → Explain terms**. No account or installation is required.
+Open the [live demo](https://medlearn-radiology.vercel.app/demo.html) and select **Sample report → Explain terms**. No account or installation is required.
 
 > **Fictional chest X-ray**  
 > **Findings** — No pleural effusion or pneumothorax.  
@@ -30,7 +30,7 @@ Notice the word **“No”**. It applies to both findings. MedLearn keeps the or
 
 ## Choose your workspace
 
-| | [Hosted demo](https://medlearn-radiology-skr.vercel.app/) | [Local workspace](index.html) |
+| | [Hosted demo](https://medlearn-radiology.vercel.app/demo.html) | [Local workspace](index.html) |
 | --- | --- | --- |
 | **Library** | 15 curated study notes | Starter notes, your documents and optional ESR imports |
 | **Retrieval** | Keywords and aliases | BM25 ranking over overlapping passages |
