@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MedLearn • Radiology</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f8f7;color:#143635;font:16px/1.6 system-ui;display:flex;height:100dvh}aside{width:252px;background:#103d40;color:white;padding:26px 20px;overflow:auto}strong{font-size:23px;letter-spacing:-1px}i{color:#83ebc3;font-style:normal}small{display:block;font-size:12px;color:#526e70}aside small{color:#acd2ce;margin:24px 0 8px}button,input,textarea{font:inherit;color:inherit;background:white;border:1px solid #d5e2df;border-radius:12px;padding:11px 15px}button{cursor:pointer;text-align:left;font-size:14px;font-weight:550}button:hover{border-color:#27987b;background:#edf9f4}aside button{background:none;border:none;width:100%;padding:9px}aside button:hover{background:#255356}#new{background:#9eeac9;color:#0d4240;margin-top:28px;text-align:center}main{flex:1;display:flex;flex-direction:column;min-width:0}header{display:flex;padding:16px 5%;justify-content:space-between;align-items:center;border-bottom:1px solid #dde6e3}#feed{overflow:auto;flex:1}section,footer{width:min(90%,740px);margin:auto}footer{padding:12px 0 20px;text-align:center}form{display:flex;padding:7px;background:white;border:1px solid #d2e1dd;box-shadow:0 5px 25px #1133310a;border-radius:17px;margin-bottom:8px}input{flex:1;min-width:0;border:none}form button,.primary{background:#11665c;color:white}form button:hover,.primary:hover{background:#18554e}h1{font:normal clamp(35px,4.2vw,55px)/1.1 Georgia;letter-spacing:-1.6px;margin:15px 0}h2{font:normal 26px Georgia;margin:8px 0}p{margin:10px 0 16px;white-space:pre-wrap;overflow-wrap:anywhere}#intro{padding:8vh 0 24px}#cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:25px}#cards button{padding:19px;font-size:16px}#cards small,article small,#intro>small{color:#137365;letter-spacing:1.3px;font-size:11px;font-weight:700;margin-bottom:6px}article{padding:10px 0 22px}article button{margin:6px 6px 0 0}.bubble{padding:11px 18px;background:#d9f2e9;border-radius:18px 18px 3px 18px;width:fit-content;max-width:95%;margin:22px 0 14px auto}details{background:white;margin:8px 0;border-radius:10px;padding:12px 16px;border:1px solid #dae6e2;font-size:14px}summary{cursor:pointer;font-weight:600}a{color:#126458}dialog{color:inherit;border:0;border-radius:20px;width:min(92%,580px);padding:25px}dialog::backdrop{background:#082b3099}textarea{width:100%;margin:14px 0}#mobile{display:none}
+@media(max-width:750px){aside{display:none}#mobile{display:block}header{font-size:14px;padding:12px 4%}header button{padding:8px}#intro{padding:4vh 0 12px}#cards{grid-template-columns:1fr;gap:6px;margin-top:14px}#cards button{padding:10px 13px;font-size:14px}#cards small{margin:0}footer{padding-bottom:10px}footer small{font-size:11px}}
+</style>
+<aside><strong><i>✚</i> MedLearn</strong><button id="new">＋ New chat</button><small>STUDY TOOLS</small><button id="case">Explain a report</button><button id="check">Check a claim</button><small>EXPLORE TOPICS</small><div id="topics"></div><small id="count"></small><small>Source-based demo<br>Questions stay in this tab.</small></aside>
+<main><header><b>MedLearn &nbsp; / &nbsp; Radiology</b><button id="mobile">New chat</button><button id="open">Sample report</button></header>
+<div id="feed"><section id="chat" aria-live="polite"></section></div>
+<footer><form><input id="q" placeholder="Ask a radiology question…" aria-label="Radiology question" maxlength="600" required><button>Ask ↑</button></form><small>Educational demo · Cited study notes · No diagnosis or treatment advice</small></footer></main>
+<dialog id="dialog"><h2>Explore a report</h2><small>Fictional example. Use only de-identified text. This tool explains terms and shows the original wording.</small><textarea id="report" rows="7" maxlength="4000" aria-label="Example report"></textarea><button id="cancel">Cancel</button> <button id="run" class="primary">Explain terms →</button></dialog>
+<script>
+const $=id=>document.getElementById(id)
+const base='https://www.radiologyinfo.org/en/info/'
+const guide='all-about-your-radiology-report'
+const notes=[
+['CT','ct|computed tomography|cat scan','Computed tomography (CT) combines X-rays from multiple angles into cross-sectional images. It is fast and can show internal injuries in an emergency.','bodyct'],
+['MRI','mri|magnetic resonance|mr imaging','Magnetic resonance imaging (MRI) uses a strong magnetic field and radio waves to produce detailed images. Unlike CT, MRI does not use ionizing radiation.','bodymr'],
+['Chest X-ray','x ray|xray|chest radiograph|cxr|radiography','Chest radiography uses a small dose of ionizing radiation to show structures such as the lungs and heart. A standard chest X-ray is a projection, whereas CT produces slices.','chestrad'],
+['Ultrasound','ultrasound|sonography|usg','Ultrasound uses sound waves and their echoes to create real-time images. It does not use ionizing radiation.','genus'],
+['Contrast','contrast|contrast dye|contrast agent','Contrast materials help distinguish structures on an image. Some CT studies use iodine-based contrast, while some MRI studies use gadolinium-based agents.','safety-contrast'],
+['Pleural effusion','pleural effusion|pleural fluid|fluid around the lung','A pleural effusion is fluid collecting in the space between the lung and the chest wall. The term describes the location of fluid without identifying its cause.','https://medlineplus.gov/ency/article/000086.htm'],
+['Pneumothorax','pneumothorax|collapsed lung','A pneumothorax occurs when air collects between the lung and chest wall. This can cause part or all of the lung to collapse.','https://medlineplus.gov/ency/article/000087.htm'],
+['Pneumonia','pneumonia','Pneumonia is a lung infection that causes inflammation. Chest X-rays can help evaluate suspected pneumonia.','pneumonia'],
+['Findings','findings','Findings describe what the radiologist observed in the structures examined. They may cover both normal and abnormal appearances.',guide],
+['Impression','impression|conclusion','The impression summarizes the most important observations and may discuss possible explanations. Read it alongside the detailed findings.',guide],
+['Unremarkable','unremarkable','Unremarkable generally means the radiologist saw nothing concerning in the structure being described. It applies to that specific observation.',guide],
+['Comparison','comparison|priors','This section identifies earlier examinations used to look for changes over time.',guide],
+['Technique','technique','Technique describes how images were obtained and whether contrast was used.',guide],
+['Radiology report','radiology report|radiologist|radiology','A radiologist interprets medical images and writes a report. Look for the findings to see individual observations and the impression for the key points.',guide],
+['Dice score','dice|dice coefficient|segmentation','The Dice coefficient measures overlap between a predicted region and a reference region. Zero indicates no overlap and one indicates perfect overlap.','https://www.myesr.org/app/uploads/2025/05/ESR_Modern_eBook_08.pdf']
+]
+function match(text){
+ const s=' '+text.toLowerCase().replace(/[^a-z0-9]+/g,' ')+' '
+ const ids=notes.flatMap((n,i)=>n[1].split('|').some(w=>s.includes(' '+w+' '))?[i]:[])
+ if(ids.length>1&&ids.includes(13))ids.splice(ids.indexOf(13),1)
+ return ids
+}
+function lookup(q){
+ const s=q.trim().toLowerCase().replace(/[?!.]+$/,'')
+ if(/^(hi+|hello|hey|help|good morning|hi there|how are you|what can you do)$/.test(s))return ['Welcome','Hi! I can compare scans, explain report terminology and check a sample claim. Try a question below.',[]]
+ if(/^(thanks|thank you)$/.test(s))return ['MedLearn','You’re welcome! What would you like to explore next?',[]]
+ if(/diagnose|should i|my symptoms|treatment|medication|do i have|dosage/.test(s))return ['Study only','I can explain terms, but personal decisions need a qualified clinician.',[]]
+ if(/^(check:? |does |is it true that )?(an? )?mri (uses?|involve|require|uses? of) (ionizing |ionising )?(radiation|x.rays?)$/.test(s))return ['Contradicted by the reference','MRI uses magnetic fields and radio waves. It does not use X-rays or ionizing radiation. [1]',[1]]
+ if(/^(check:? )?(ct uses x.rays|mri does not use ionizing radiation)$/.test(s))return ['Supported by the reference','This statement agrees with the imaging method described below. [1]',[s.includes('mri')?1:0]]
+ if(/^check\b/.test(s))return ['Unverified','This demo checks a small set of example statements. I cannot verify that claim.',[]]
+ const ids=match(q)
+ if(!ids.length||/cost|price|survival|cure|dose|best|safer|how long/.test(s))return ['Outside the study notes','I don’t have a supported answer for that question. Try a topic below or explore the sample report.',[]]
+ return [ids.map(i=>notes[i][0]).join(' • '),ids.map((i,k)=>notes[i][2]+' ['+(k+1)+']').join('\n\n'),ids]
+}
+function add(el,tag,t,fn){const x=document.createElement(tag);x.textContent=t;if(fn)x.onclick=fn;el.append(x);return x}
+const sample='Technique: Chest X-ray.\nFindings: No pleural effusion or pneumothorax.\nImpression: Unremarkable chest radiograph.'
+function openCase(){$('report').value=sample;$('dialog').showModal()}
+const prompts=['Compare CT and MRI','What is a pleural effusion?','Check: MRI uses X-rays','Explain a sample report']
+function start(){
+ $('chat').innerHTML='<div id="intro"><small>RADIOLOGY STUDY ROOM</small><h1>What would you like to explore?</h1><p>Compare imaging methods, unpack a report or check a statement against a reference.</p><div id="cards"></div></div>'
+ prompts.forEach((p,i)=>{const b=add($('cards'),'button','',i===3?openCase:()=>ask(p));add(b,'small',['01  /  IMAGING','02  /  TERMINOLOGY','03  /  EVIDENCE','04  /  CASE STUDY'][i]);add(b,'span',p+'  ↗')})
+ $('q').value='';$('report').value=''
+}
+function ask(q,report=false){
+ $('intro')?.remove()
+ const bubble=add($('chat'),'p',q);bubble.className='bubble'
+ const a=add($('chat'),'article','')
+ const [title,body,ids]=report?['Report glossary','Read the exact wording above. “No pleural effusion or pneumothorax” means neither finding was reported. The definitions below do not imply a finding is present.',match(q)]:lookup(q)
+ add(a,'small',report?'REPORT REVIEW':'MEDLEARN  /  STUDY NOTES')
+ add(a,'h2',title)
+ add(a,'p',report&&q!==sample?'These definitions describe terms only. Keep the original wording, including negatives and uncertainty.':body)
+ if(report&&!ids.length)add(a,'p','No glossary terms matched this report.')
+ ids.forEach((i,k)=>{
+ const [name,,text,url]=notes[i],d=add(a,'details','')
+ d.open=report
+ add(d,'summary','['+(k+1)+'] '+name+' · '+(url.includes('medline')?'MedlinePlus':url.includes('myesr')?'ESR':'RadiologyInfo'))
+ add(d,'p',text)
+ const link=add(d,'a','Read original source ↗');link.href=url.startsWith('https')?url:base+url;link.target='_blank';link.rel='noreferrer'
+ })
+ for(const p of (title.includes('Contradicted')?['Check: CT uses X-rays','Check: MRI is always best']:prompts.slice(0,3)).filter(p=>p!==q))add(a,'button',p,()=>ask(p))
+ $('q').value=''
+ bubble.scrollIntoView({block:'start'})
+}
+$('count').textContent=notes.length+' indexed study notes'
+for(const i of [0,1,2,3,4,5,6,7,14])add($('topics'),'button',notes[i][0],()=>ask(notes[i][0]))
+$('new').onclick=$('mobile').onclick=start
+$('case').onclick=$('open').onclick=openCase
+$('check').onclick=()=>ask(prompts[2])
+$('cancel').onclick=()=>$('dialog').close()
+$('run').onclick=()=>{const t=$('report').value.trim();if(t){$('dialog').close();ask(t,true)}}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();if($('q').value.trim())ask($('q').value.trim())}
+start()
+</script></html>
