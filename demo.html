@@ -1,11 +1,66 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MedLearn • Radiology</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><title>MedLearn • Radiology</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f8f7;color:#143635;font:16px/1.6 system-ui;display:flex;height:100dvh}aside{width:252px;background:#103d40;color:white;padding:26px 20px;overflow:auto}strong{font-size:23px;letter-spacing:-1px}i{color:#83ebc3;font-style:normal}small{display:block;font-size:12px;color:#526e70}aside small{color:#acd2ce;margin:24px 0 8px}button,input,textarea{font:inherit;color:inherit;background:white;border:1px solid #d5e2df;border-radius:12px;padding:11px 15px}button{cursor:pointer;text-align:left;font-size:14px;font-weight:550}button:hover{border-color:#27987b;background:#edf9f4}aside button{background:none;border:none;width:100%;padding:9px}aside button:hover{background:#255356}#new{background:#9eeac9;color:#0d4240;margin-top:28px;text-align:center}main{flex:1;display:flex;flex-direction:column;min-width:0}header{display:flex;padding:16px 5%;justify-content:space-between;align-items:center;border-bottom:1px solid #dde6e3}#feed{overflow:auto;flex:1}section,footer{width:min(90%,740px);margin:auto}footer{padding:12px 0 20px;text-align:center}form{display:flex;padding:7px;background:white;border:1px solid #d2e1dd;box-shadow:0 5px 25px #1133310a;border-radius:17px;margin-bottom:8px}input{flex:1;min-width:0;border:none}form button,.primary{background:#11665c;color:white}form button:hover,.primary:hover{background:#18554e}h1{font:normal clamp(35px,4.2vw,55px)/1.1 Georgia;letter-spacing:-1.6px;margin:15px 0}h2{font:normal 26px Georgia;margin:8px 0}p{margin:10px 0 16px;white-space:pre-wrap;overflow-wrap:anywhere}#intro{padding:8vh 0 24px}#cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:25px}#cards button{padding:19px;font-size:16px}#cards small,article small,#intro>small{color:#137365;letter-spacing:1.3px;font-size:11px;font-weight:700;margin-bottom:6px}article{padding:10px 0 22px}article button{margin:6px 6px 0 0}.bubble{padding:11px 18px;background:#d9f2e9;border-radius:18px 18px 3px 18px;width:fit-content;max-width:95%;margin:22px 0 14px auto}details{background:white;margin:8px 0;border-radius:10px;padding:12px 16px;border:1px solid #dae6e2;font-size:14px}summary{cursor:pointer;font-weight:600}a{color:#126458}dialog{color:inherit;border:0;border-radius:20px;width:min(92%,580px);padding:25px}dialog::backdrop{background:#082b3099}textarea{width:100%;margin:14px 0}#mobile{display:none}
 @media(max-width:750px){aside{display:none}#mobile{display:block}header{font-size:14px;padding:12px 4%}header button{padding:8px}#intro{padding:4vh 0 12px}#cards{grid-template-columns:1fr;gap:6px;margin-top:14px}#cards button{padding:10px 13px;font-size:14px}#cards small{margin:0}footer{padding-bottom:10px}footer small{font-size:11px}}
+ 
+.menuToggle,.drawerClose{display:none}
+.drawer{position:fixed;inset:0 auto 0 0;margin:0;padding:0;border:0;width:min(88vw,340px);max-width:100%;height:100%;max-height:100%;background:#103d40;color:white;overscroll-behavior:contain}
+.drawer::backdrop{background:#07282788}
+.drawer aside{display:block;width:100%;max-height:none;padding:20px;padding-top:max(20px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}
+.drawer .drawerClose{display:block;float:right;width:44px;margin:0;padding:0;text-align:center;background:#265558;color:white;font-size:24px}
+body{height:100vh;height:100dvh}
+main,#feed{min-height:0}
+#feed{overscroll-behavior:contain}
+footer,header{flex:none}
+input,textarea{font-size:16px}
+button,summary{touch-action:manipulation}
+@media(max-width:850px),(max-height:500px) and (max-width:1024px){
+body{flex-direction:column;height:var(--screen,100dvh)}
+body>aside{display:none}
+.menuToggle{display:block;width:44px;height:44px;padding:0;font-size:21px;text-align:center}
+header{padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top));gap:6px;font-size:15px}
+header b,header strong{font-size:17px;letter-spacing:-.6px;margin-right:auto}
+header span{display:none}
+header button,header a{padding:8px 10px;font-size:14px}
+button,summary,header a,#docs button{min-height:44px}
+#docs button{min-width:44px}
+summary{line-height:1.45;padding:11px 0}
+article details,details{padding:2px 12px}
+section,footer{width:min(740px,calc(100% - 32px - env(safe-area-inset-left) - env(safe-area-inset-right)))}
+#intro{padding:clamp(18px,5dvh,48px) 0 16px}
+h1{font-size:clamp(32px,8.6vw,44px);letter-spacing:-1.2px;text-wrap:balance}
+p{font-size:15px}
+#cards{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#cards button,#examples button{width:100%;padding:14px;margin:0;font-size:15px}
+#examples{display:grid;gap:8px}
+article button{max-width:100%;margin:4px 0;width:100%}
+footer{padding:6px 0 max(10px,env(safe-area-inset-bottom));max-height:48dvh;overflow:auto}
+footer small{font-size:11px;line-height:1.4}
+footer details{margin:0 0 6px}
+form{padding:5px;margin-bottom:5px}
+input{padding:8px}
+form button{padding:8px 12px}
+#dialog{padding:18px;max-height:85dvh}
+#dialog textarea{max-height:35dvh}
+}
+@media(max-width:540px){
+#cards{grid-template-columns:1fr;gap:8px}
+#cards button{padding:11px 14px}
+#cards small{margin-bottom:2px}
+#mobile,#open{font-size:13px;padding:8px}
+header{gap:4px}
+}
+@media(max-width:375px){header strong{display:none}#open{display:none}}
+@media(max-height:500px),(max-width:850px) and (max-height:610px){
+footer>small{display:none}
+#intro{padding-top:10px}
+header{padding-block:3px}
+footer details[open]{max-height:26dvh;overflow:auto}
+}
 </style>
-<aside><strong><i>✚</i> MedLearn</strong><button id="new">＋ New chat</button><small>STUDY TOOLS</small><button id="case">Explain a report</button><button id="check">Check a claim</button><small>EXPLORE TOPICS</small><div id="topics"></div><small id="count"></small><small>Source-based demo<br>Questions stay in this tab.</small></aside>
-<main><header><b>MedLearn &nbsp; / &nbsp; Radiology</b><button id="mobile">New chat</button><button id="open">Sample report</button></header>
+<dialog class="drawer" id="drawer" aria-label="Study tools"></dialog><aside><button class="drawerClose" id="drawerClose" aria-label="Close menu">×</button><strong><i>✚</i> MedLearn</strong><button id="new">＋ New chat</button><small>STUDY TOOLS</small><button id="case">Explain a report</button><button id="check">Check a claim</button><small>EXPLORE TOPICS</small><div id="topics"></div><small id="count"></small><small>Source-based demo<br>Questions stay in this tab.</small></aside>
+<main><header><button class="menuToggle" id="menuToggle" aria-label="Study tools" aria-haspopup="dialog">☰</button><b>MedLearn<span> &nbsp; / &nbsp; Radiology</span></b><button id="mobile">New chat</button><button id="open">Sample report</button></header>
 <div id="feed"><section id="chat" aria-live="polite"></section></div>
 <footer><form><input id="q" placeholder="Ask a radiology question…" aria-label="Radiology question" maxlength="600" required><button>Ask ↑</button></form><small>Educational demo · Cited study notes · No diagnosis or treatment advice</small></footer></main>
 <dialog id="dialog"><h2>Explore a report</h2><small>Fictional example. Use only de-identified text. This tool explains terms and shows the original wording.</small><textarea id="report" rows="7" maxlength="4000" aria-label="Example report"></textarea><button id="cancel">Cancel</button> <button id="run" class="primary">Explain terms →</button></dialog>
@@ -86,4 +141,27 @@ $('cancel').onclick=()=>$('dialog').close()
 $('run').onclick=()=>{const t=$('report').value.trim();if(t){$('dialog').close();ask(t,true)}}
 document.querySelector('form').onsubmit=e=>{e.preventDefault();if($('q').value.trim())ask($('q').value.trim())}
 start()
+
+if(typeof window!=='undefined'){
+ const compact=window.matchMedia('(max-width:850px), (max-height:500px) and (max-width:1024px)')
+ const sidebar=document.querySelector('aside'), drawer=$('drawer'), toggle=$('menuToggle')
+ function layout(){
+   drawer.close()
+   if(compact.matches)drawer.append(sidebar)
+   else document.body.prepend(sidebar)
+ }
+ layout()
+ compact.addEventListener('change',layout)
+ toggle.onclick=()=>drawer.showModal()
+ $('drawerClose').onclick=()=>drawer.close()
+ drawer.addEventListener('click',event=>{
+   if(event.clientX>drawer.getBoundingClientRect().right || event.target.closest('#topics button,#case,#new,#check,#save'))drawer.close()
+ },true)
+ const viewport=window.visualViewport
+ if(viewport){
+   const fit=()=>{if(viewport.scale===1)document.body.style.setProperty('--screen',viewport.height+'px')}
+   viewport.addEventListener('resize',fit)
+   fit()
+ }
+}
 </script></html>
